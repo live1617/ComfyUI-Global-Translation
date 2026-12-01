@@ -2,14 +2,14 @@
 
 # 🌐 ComfyUI-Global-Translation
 
-**Una solución de traducción multilingüe completa, inteligente y compatible para la interfaz de ComfyUI**
+**Traducción multilingüe de la interfaz de ComfyUI**
 
-> Un complemento de traducción en tiempo real que combina front-end y back-end: cubre nodos, menús, el panel de ajustes, el gestor y todo texto visible, en perfecta compatibilidad con la traducción nativa oficial de ComfyUI.
+> Añade traducciones para nodos, blueprints y subgrafos de flujos de trabajo, menús, ajustes e interfaces de nodos de terceros en el idioma seleccionado en ComfyUI.
 
 [![Stars](https://img.shields.io/github/stars/a63976659/ComfyUI-Global-Translation?style=social&logo=github)](https://github.com/a63976659/ComfyUI-Global-Translation)
-[![Version](https://img.shields.io/badge/version-3.0.1-2f74c0)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-3.5.3-2f74c0)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-3da92f)](LICENSE)
-[![Languages](https://img.shields.io/badge/languages-15-8a2be2)](#uso)
+[![Language packs](https://img.shields.io/badge/language%20packs-15-8a2be2)](#uso)
 [![Bilibili](https://img.shields.io/badge/bilibili-猪的飞行梦-00A1D6?logo=bilibili&logoColor=white)](https://space.bilibili.com/2114638644)
 
 ### 🌍 语言 · Language
@@ -41,16 +41,16 @@
 
 ## Descripción general
 
-ComfyUI-Global-Translation es un complemento de traducción diseñado para ComfyUI. Mediante la colaboración entre front-end y back-end, realiza una traducción de la interfaz en tiempo real que cubre nodos, menús, el panel de ajustes, el gestor y todo texto visible, a la vez que coexiste perfectamente con la traducción nativa oficial de ComfyUI. El idioma de traducción sigue automáticamente el ajuste de idioma oficial de ComfyUI (Ajustes → General → `Comfy.Locale`); los textos de interfaz del propio complemento admiten 15 idiomas.
+ComfyUI-Global-Translation es un complemento de traducción multilingüe de la interfaz. Sigue el ajuste de idioma de ComfyUI (Ajustes → General → `Comfy.Locale`) y añade traducciones para los nodos, los menús, el panel de ajustes, el gestor y las interfaces de nodos de terceros. También traduce los textos de interfaz que los nodos de terceros actualizan dinámicamente. El alcance de la traducción depende del diccionario de cada idioma.
 
 ### ¿Por qué elegir este complemento?
 
 | Característica | Este complemento | Otros complementos de traducción |
 |------|--------|-------------|
-| Compatible con traducción oficial | ✅ No sobrescribe las traducciones oficiales existentes | ❌ Puede entrar en conflicto |
+| Compatible con traducción oficial | ✅ Añade traducciones en el idioma seleccionado en ComfyUI | ❌ Puede entrar en conflicto |
 | Funciones del menú contextual | ✅ Siguen funcionando tras traducir | ❌ Algunas funciones fallan |
 | Compatible con UI antigua y nueva | ✅ Arquitectura de doble botón | ❌ Solo una versión |
-| Cambio en tiempo real | ✅ Sin reiniciar | ❌ Requiere reiniciar |
+| Activar o desactivar la traducción | ✅ El cambio recarga la página | — |
 | Protección de títulos personalizados | ✅ No sobrescribe los cambios del usuario | ❌ Pueden sobrescribirse |
 
 ---
@@ -62,9 +62,9 @@ ComfyUI-Global-Translation es un complemento de traducción diseñado para Comfy
 - **Detección inteligente** — reconoce automáticamente el texto ya traducido, evitando traducciones repetidas y recursión infinita
 - **Compatibilidad nativa** — coexiste perfectamente con la traducción oficial de ComfyUI sin interferencias mutuas
 - **Conciencia de contexto** — aplica la estrategia más adecuada según el tipo de elemento (nodos, menús, widgets, etc.)
-- **Fusión inteligente de datos** — cuando varios archivos de traducción contienen el mismo nodo, las entradas se combinan de forma complementaria en lugar de sobrescribirse
-- **Traducción de paneles personalizados** — los paneles creados dentro de los nodos (botones, etiquetas, desplegables, textos de ayuda, ventanas emergentes, etc.) también se traducen automáticamente
-- **Protección de devoluciones de llamada** — tras traducir el menú contextual, todas las funciones (desconectar, renombrar, etc.) siguen funcionando correctamente
+- **Combinación de traducciones** — las traducciones del mismo nodo se combinan por campos. Si se identifica el complemento al que pertenece el nodo, su diccionario tiene prioridad
+- **Traducción de paneles personalizados** — traduce botones, etiquetas de controles, marcadores de posición y ventanas emergentes de los paneles de los nodos
+- **Traducción del menú contextual** — el menú muestra los textos traducidos, mientras que las acciones de desconectar o renombrar siguen usando los elementos y valores originales
 
 ### 🎨 Interfaz de usuario atractiva
 
@@ -79,14 +79,14 @@ ComfyUI-Global-Translation es un complemento de traducción diseñado para Comfy
 - **Cambio en tiempo real** — activar/desactivar la traducción sin reiniciar
 - **Estado persistente** — los ajustes se guardan automáticamente y sobreviven a los reinicios
 - **Integración en el panel de ajustes** — configurar el estilo del interruptor y la traducción de opciones desplegables en los ajustes de ComfyUI (el idioma sigue el ajuste oficial de ComfyUI)
-- **Interruptor por complemento** — un gestor integrado permite desactivar la traducción de complementos concretos
-- **Añadir y aplicar al instante** — los nuevos archivos de traducción surten efecto sin reiniciar
+- **Interruptor por complemento** — activa o desactiva la traducción de nodos por archivo
+- **Actualizar los diccionarios** — recargue la página después de añadir o modificar un archivo de traducción
 
 ### 🛡️ Estable y fiable
 
 - **Manejo robusto de excepciones** — todas las operaciones críticas están protegidas
-- **Degradación elegante** — ante un fallo de traducción se vuelve automáticamente al texto original
-- **Protección del DOM** — la traducción no rompe el enlace de eventos de los componentes Vue/PrimeVue
+- **Tolerancia a errores en diccionarios** — si un diccionario tiene una estructura incorrecta o no se puede leer, el complemento lo omite y registra su nombre
+- **Protección del contenido del usuario** — conserva el texto editable, los prompts y los nombres de archivos y carpetas de la barra lateral de flujos de trabajo
 - **Compatibilidad multi-versión** — admite las interfaces antigua y nueva de ComfyUI
 
 ---
@@ -151,30 +151,29 @@ Reinicie ComfyUI tras la instalación.
 
 ### Interruptor de traducción
 
-Tras la instalación aparece un botón de activación en la interfaz; púlselo para cambiar el estado de la traducción:
+Pulse el interruptor de traducción de la barra de herramientas para cambiar su estado. Con el teclado, use Tab para seleccionarlo y luego Entrar o Espacio para activarlo. Si el cambio se guarda correctamente, la página se recarga de forma automática.
 
 - **Traducción activada** — el botón muestra "traducción activada" y el texto de la interfaz se traduce al idioma actual (sigue el ajuste de idioma oficial de ComfyUI)
-- **Traducción desactivada** — el botón muestra "traducción desactivada" y se restaura la interfaz inglesa original
+- **Traducción desactivada** — el botón muestra «traducción desactivada» y vuelve a mostrar los textos originales de ComfyUI y de los nodos de terceros
 
 ### Idioma de traducción
 
 El idioma de traducción ya no se configura dentro del complemento; **sigue automáticamente el ajuste de idioma oficial de ComfyUI** (Ajustes → General → Idioma / `Comfy.Locale`):
 
-- Coincide con todos los idiomas admitidos oficialmente: chino simplificado, chino tradicional, inglés, japonés, coreano, ruso, francés, alemán, español, italiano, portugués (Brasil), turco, árabe, persa, hebreo; los idiomas no cubiertos recurren al inglés
+- El complemento es compatible con los 14 idiomas que admite oficialmente ComfyUI: chino simplificado, chino tradicional, inglés, japonés, coreano, ruso, francés, español, italiano, portugués (Brasil), turco, árabe, persa, hebreo; los idiomas no cubiertos recurren al inglés
+- El complemento incluye un diccionario de alemán (`de-DE`). Los ajustes oficiales de idioma de ComfyUI aún no ofrecen la opción de elegir alemán.
 - Tras cambiar el idioma oficial en los ajustes de ComfyUI, la página se actualiza automáticamente; la traducción y los textos del complemento se aplican a la vez, sin reiniciar manualmente
 
 ### Panel de ajustes
 
-En ComfyUI Ajustes → «🌐 Ajustes de traducción» hay dos opciones. Los textos de interfaz se localizan al idioma actual (15 idiomas) con un orden de secciones coherente en todos los idiomas:
+En ComfyUI Ajustes → «🌐 Ajustes de traducción» hay dos opciones. Los textos de interfaz se localizan al idioma actual con un orden de secciones coherente en todos los idiomas:
 
 | Opción | Descripción | Elecciones |
 |-------|------|------|
 | 🎨 Estilo del interruptor | Elija la apariencia; se redibuja al instante sin recargar | pill (píldora segmentada) / gradient (arcoíris) / plain (nativo discreto) |
 | 📋 Opciones desplegables | Si se traduce también el texto de las opciones de los desplegables COMBO | Activado / Desactivado (recarga automática al cambiar) |
 
-Debajo de las opciones hay también un panel **Gestor de traducción de complementos**: lista todos los complementos con archivos de traducción — desmarque uno para desactivar su traducción; la página se recarga al guardar.
-
-> 💡 **Píldora segmentada (recomendada)**: forma redondeada con un control deslizante azul resaltado sobre el estado actual. **Pulse el control deslizante azul** para que se deslice al otro lado; la elección se guarda de inmediato en el archivo de configuración y persiste tras reiniciar ComfyUI.
+El **Gestión de traducción de plugins**, debajo de las opciones, muestra los archivos de traducción de nodos disponibles. Desmarque un archivo para desactivar sus traducciones. Cuando la lista se haya cargado y tenga elementos seleccionables, puede pulsar «Guardar y recargar». Se conservan las opciones desactivadas de otros idiomas. Si falla el guardado, el panel avisa y permite volver a intentarlo.
 
 ### Referencia de estilos de botón
 
@@ -184,7 +183,7 @@ Debajo de las opciones hay también un panel **Gestor de traducción de compleme
 | **Degradado arcoíris** | Animación de arcoíris fluido, blanco en negrita | Animación gris fluida, texto oscuro en negrita | Quieres algo llamativo |
 | **Nativo discreto** | Fondo del color del tema de ComfyUI | Fondo oscuro, texto gris | Quieres integrarte en la interfaz |
 
-> **Interacción de la píldora segmentada**: solo el control deslizante azul resaltado activa el cambio — al pulsarlo primero reproduce una animación de deslizamiento (~300 ms), luego guarda y recarga la página; el segmento de texto gris es solo una etiqueta de estado y que no responda al clic es un comportamiento intencionado.
+> Pulse cualquier parte del botón segmentado para cambiar su estado. Cuando se guarde el cambio, el control deslizante se moverá al nuevo estado y la página se recargará. Si falla el guardado, se conserva el estado anterior y puede volver a intentarlo.
 
 ---
 
@@ -196,6 +195,7 @@ Debajo de las opciones hay también un panel **Gestor de traducción de compleme
 |------|---------|------|
 | **Nombres de nodos** | Títulos y nombres visibles de todos los nodos del flujo de trabajo | ✅ |
 | **Propiedades de nodos** | Puertos de entrada/salida, etiquetas de widgets, descripciones | ✅ |
+| **Blueprints y subgrafos** | Títulos de blueprints y subgrafos de plantillas oficiales con una entrada en el diccionario, además de puertos expuestos, etiquetas de widgets y marcadores de posición en subgrafos oficiales y personalizados | ✅ |
 | **Menús** | Menú principal, menú contextual, menús de clic derecho | ✅ |
 | **Panel de ajustes** | El cuadro de diálogo de ajustes de ComfyUI | ✅ |
 | **Gestor** | La interfaz de ComfyUI Manager | ✅ |
@@ -216,11 +216,12 @@ es-ES/
 └── Menus/          # Traducción de menús e interfaz
     ├── Comfy设置菜单及管理器菜单.json
     ├── Comfy条件选项.json
+    ├── ComfyUI-子图.json
     ├── Comfy模版汉化-zdfxm.json
     └── ...
 ```
 
-> Los demás directorios de idioma (`zh-CN/`, `zh-TW/`, `en-US/`, `ja-JP/`, `ko-KR/`, `ru-RU/`, `fr-FR/`, `de-DE/`, `it-IT/`, `pt-BR/`, `ar-SA/`, `tr-TR/`, `fa-IR/`, `he-IL/`) comparten la misma estructura y se cargan según el idioma actual; `en-US/` sirve para devolver al inglés los nodos de complementos no chinos.
+> Los demás directorios de idioma (`zh-CN/`, `zh-TW/`, `en-US/`, `ja-JP/`, `ko-KR/`, `ru-RU/`, `fr-FR/`, `it-IT/`, `pt-BR/`, `ar-SA/`, `tr-TR/`, `fa-IR/`, `he-IL/`) comparten la misma estructura y se cargan según el idioma actual; `en-US/` sirve para devolver al inglés los nodos de complementos no chinos.
 
 ### Añadir traducciones personalizadas
 
@@ -262,7 +263,17 @@ Cree un archivo JSON bajo `es-ES/Menus/` para añadir traducciones de menús:
 }
 ```
 
-> Tras añadir archivos de traducción no hace falta reiniciar ComfyUI — alterne el interruptor de traducción para aplicarlos.
+La raíz de cada archivo de diccionario debe ser un objeto JSON. Si no hay una traducción válida, se muestra el texto original. Los archivos que no se puedan leer o que tengan una estructura incorrecta se omiten y se anotan en el registro. Los diccionarios se ordenan por nombre de archivo. Cuando una clave se repite, se usa la traducción del último archivo en ese orden. Si se identifica el complemento al que pertenece un nodo, se da prioridad a su diccionario y se completan los campos que falten con otras entradas.
+
+> Tras añadir, modificar o eliminar un diccionario, recargue la página del navegador para aplicar los cambios. Tras actualizar el complemento, reinicie ComfyUI y luego recargue la página.
+
+### Traducción de blueprints y subgrafos
+
+Desde **Nodos → Comfy Blueprints** en la barra lateral izquierda, arrastre un blueprint al lienzo. También puede abrir directamente una plantilla oficial o un flujo de trabajo propio que contenga subgrafos. Tanto el lienzo clásico como la nueva vista de nodos traducen, en el idioma activo, los puertos expuestos, las etiquetas de widgets y los marcadores de posición de los campos de texto. Esto incluye los controles expuestos desde subgrafos anidados.
+
+- Los títulos de los blueprints oficiales y de los subgrafos de plantillas oficiales que el complemento reconoce se buscan en `Menus/` en el idioma activo. Los subgrafos personalizados conservan los títulos elegidos por el usuario. El diccionario en chino simplificado contiene ejemplos de títulos y términos compartidos. [ComfyUI-子图.json](zh-CN/Menus/ComfyUI-子图.json)
+- Cada componente expuesto usa primero la traducción del campo correspondiente del nodo interno. Si falta, el complemento busca el nombre visible completo en `es-ES/Menus/`. La búsqueda admite variantes de mayúsculas, minúsculas, espacios, guiones bajos y guiones. Varios subgrafos pueden reutilizar la misma entrada.
+- Si una entrada y una salida requieren traducciones distintas, use los prefijos `input.` y `output.` en el diccionario compartido. Por ejemplo, `output.depth_colored` permite mostrar la salida del mismo nombre como «Mapa de profundidad en color». El flujo de trabajo conserva los títulos, los nombres de los puertos y los valores de los parámetros originales.
 
 ---
 
@@ -291,12 +302,14 @@ Cree un archivo JSON bajo `es-ES/Menus/` para añadir traducciones de menús:
 
 | Técnica | Descripción |
 |------|------|
-| **Envoltura de devoluciones de llamada (Callback Wrapping)** | Traduce el texto del menú contextual preservando la lógica de coincidencia `content` de la devolución subyacente |
+| **Menú contextual nativo** | Traduce las etiquetas después de que ComfyUI construya el menú. Los elementos, las funciones asociadas y los valores desplegables conservan sus datos originales |
 | **Arquitectura de doble botón** | Admite tanto el antiguo `.comfy-menu` como el nuevo `.comfyui-menu` |
-| **Vigilancia con MutationObserver** | Detecta cambios del DOM en tiempo real y traduce automáticamente los elementos recién aparecidos |
+| **Observación con MutationObserver** | Detecta cambios en la interfaz y revisa juntos los cambios de un mismo lote de menús |
 | **translatedValueSet** | Usa un Set para comprobar en O(1) si un texto ya está traducido, evitando procesamientos repetidos |
 | **Protección de nodos hoja** | Asigna `innerText` solo a nodos sin hijos, protegiendo el enlace de eventos de Vue |
-| **Transferencia Gzip** | Los datos de traducción se transfieren comprimidos con Gzip para reducir la carga de red |
+| **Caché de traducciones** | Compila y comprime las traducciones en segundo plano y reutiliza el resultado si los diccionarios y los elementos desactivados son los mismos |
+| **Caché de coincidencias de subgrafos** | Reutiliza la coincidencia de cada subgrafo y vuelve a comprobarla si cambian el nombre del grafo o los identificadores de los puertos expuestos |
+| **Transferencia con Gzip** | Envía datos comprimidos si el navegador admite Gzip para reducir el volumen transferido |
 
 > Para todos los detalles técnicos, consulte [TECHNICAL_DOCUMENTATION.md](TECHNICAL_DOCUMENTATION.md)
 
@@ -310,6 +323,12 @@ Cree un archivo JSON bajo `es-ES/Menus/` para añadir traducciones de menús:
 - **Complemento con conflicto conocido** — `ComfyUI Browser` puede tener problemas de compatibilidad
 - **Navegadores admitidos** — se recomiendan Chrome, Edge y 360 Browser; los demás no se han probado a fondo
 
+### Si las traducciones aún no se actualizan
+
+- **Tras recargar la página sigue apareciendo la traducción anterior.** Algunas herramientas de sincronización sobrescriben los diccionarios y conservan el tamaño, la fecha de modificación y los metadatos del directorio. El complemento puede seguir usando la caché anterior. Reinicie ComfyUI para volver a leer los diccionarios.
+- **El texto de una ventana emergente sigue en inglés después de cambiar.** Algunas ventanas emergentes actualizan el texto de estado tras abrirse. El texto nuevo puede permanecer en inglés temporalmente.
+- **Un puerto expuesto conserva su traducción tras cambiar una conexión en el subgrafo.** La conexión al nuevo nodo entra en vigor de inmediato. Guarde y vuelva a abrir el flujo de trabajo para actualizar la traducción del puerto.
+
 ### Requisitos
 
 | Componente | Requisito |
@@ -321,6 +340,31 @@ Cree un archivo JSON bajo `es-ES/Menus/` para añadir traducciones de menús:
 ---
 
 ## Registro de cambios
+
+### 2026-11-18
+
+- Se añadieron traducciones de los componentes expuestos de subgrafos en plantillas oficiales y en flujos de trabajo propios, incluidos los subgrafos anidados y los controles recién expuestos. El diccionario en chino simplificado incluye el título de «Texto a imagen (MiniMax H3 Image)» y los términos de mejora del prompt.
+- Los nodos habituales, los menús y los blueprints de la biblioteca de nodos siguen traduciéndose aunque falte el índice de plantillas o esté dañado. Los controles añadidos en el mismo lote comparten una actualización del lienzo.
+- Se corrigieron el menú contextual del lienzo clásico, las traducciones que faltaban en menús dinámicos y los valores duplicados de los controles deslizantes. Se conservan los prompts, los nombres elegidos por el usuario y los valores de las opciones desplegables.
+- Se corrigió un problema por el que el gestor podía borrar los elementos desactivados. El interruptor de traducción admite el teclado y se puede reintentar el guardado si falla.
+- Se corrigió un fallo por el que un diccionario incorrecto podía dejar sin traducción todo el paquete de idioma. También se fijó el orden para resolver claves repetidas y se completaron la detección de paquetes y las comprobaciones de entradas faltantes de la herramienta de revisión.
+- Las traducciones se compilan en segundo plano y se guardan en caché. Los cambios de un mismo lote de menús se revisan juntos y se reducen las búsquedas repetidas de traducciones de subgrafos.
+- Se corrigió el uso de traducciones antiguas al guardar un diccionario por reemplazo en Windows. También se corrigieron el fallo de todo el paquete cuando el directorio de diccionarios no se puede leer temporalmente y las traducciones ausentes en las ayudas de controles de menú recién añadidos.
+
+### 2026-11-17
+
+- Los blueprints oficiales ya pueden mostrar títulos, puertos, etiquetas de widgets y marcadores de posición traducidos. Se reutilizan las traducciones de los nodos internos y el diccionario de menús. Se corrigieron casos de traducción al insertar desde la biblioteca de nodos, al volver a abrir un blueprint renombrado y en los títulos y campos de texto de la nueva vista de nodos.
+
+### 2026-11-16
+
+- Se ajustaron las traducciones de nodos, categorías, menús y ajustes a la traducción oficial de ComfyUI en chino simplificado y se añadieron las etiquetas de puerto que faltaban en algunos nodos integrados.
+- Se unificaron las etiquetas `Latent` y `采样` en chino simplificado, así como las etiquetas de muestreo de los nodos integrados en otros 13 idiomas, conservando la numeración de los puertos.
+- Se corrigieron las traducciones que faltaban al actualizarse los textos de la interfaz y se añadieron textos en chino simplificado para los ajustes de herramientas de VNCCS UniCanvas y los avisos de SAM. Se da prioridad a las traducciones específicas de cada nodo y se protegen los valores de las opciones de los menús desplegables. ([#13](https://github.com/a63976659/ComfyUI-Global-Translation/issues/13))
+- Se corrigió un error que podía interrumpir la carga de flujos de trabajo cuando las etiquetas de los nodos contenían valores no textuales. Los controles asociados se traducen al cambiar el nombre de las entradas dinámicas. ([#14](https://github.com/a63976659/ComfyUI-Global-Translation/issues/14), [#15](https://github.com/a63976659/ComfyUI-Global-Translation/issues/15))
+
+### 2026-11-11
+
+- Se completaron las traducciones al chino simplificado de los nodos locales y de socios, y se corrigió la visualización de los puertos dinámicos, los controles y los prompts en Generate Text V2, Qwen Image 2.1 y MiniMax H3.
 
 ### 2026-09-24
 
@@ -364,7 +408,7 @@ Cree un archivo JSON bajo `es-ES/Menus/` para añadir traducciones de menús:
 
 **Añadido alemán (de-DE)**
 
-- Traducción al alemán completada que cubre nodos, categorías, menús y panel de ajustes; establezca el idioma oficial de ComfyUI en `de-DE`
+- Se añadió un paquete de traducción al alemán para nodos, categorías, menús y el panel de ajustes.
 
 ### 2026-09-19
 

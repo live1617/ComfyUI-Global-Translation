@@ -342,7 +342,7 @@
         "widgets": {
             "target_width": "目標寬度",
             "target_height": "目標高度",
-            "upscale_method": "放大方法",
+            "upscale_method": "放大方式",
             "keep_proportion": "保持比例",
             "divisible_by": "可整除數",
             "extra_padding": "額外填充",
@@ -362,7 +362,7 @@
         "inputs": {},
         "widgets": {
             "crop_width": "裁切寬度",
-            "crop_height": "裁剪高度",
+            "crop_height": "裁切高度",
             "Start capture": "開始捕獲",
             "Hide preview": "隱藏預覽"
         },
@@ -372,7 +372,7 @@
         "description": "此節點用於即時擷取螢幕畫面。它允許使用者自訂捕獲區域的寬度和高度，並提供開始和停止捕獲的控制按鈕。擷取的即時畫面會顯示在預覽視窗中，方便使用者監控螢幕錄製狀況。"
     },
     "DecodeAndSaveVideo": {
-        "title": "解码并保存视频 (KJ)",
+        "title": "解碼並儲存影片 (KJ)",
         "inputs": {
             "video_latent": "影片Latent",
             "video_vae": "視訊 VAE 模型",
@@ -402,7 +402,7 @@
             "width": "寬度",
             "height": "高度",
             "max_frames": "最大幀數",
-            "upscale_method": "放大方法",
+            "upscale_method": "放大方式",
             "Keep Proportion": "保持比例"
         },
         "outputs": {
@@ -534,7 +534,7 @@
         "description": "用於橋接 AudioScheduler 插件的節點：\n\nhttps://github.com/a1lazydog/ComfyUI-AudioScheduler\n\n基於標準化振幅變換影像。"
     },
     "BatchCropFromMask": {
-        "title": "遮罩裁剪",
+        "title": "遮罩裁切",
         "inputs": {
             "original_images": "影像",
             "masks": "遮罩"
@@ -552,7 +552,7 @@
         }
     },
     "BatchUncrop": {
-        "title": "反裁剪（批次）",
+        "title": "反裁切（批次）",
         "inputs": {
             "original_images": "原始影像",
             "cropped_images": "裁切影像",
@@ -583,7 +583,7 @@
         "outputs": {
             "original_images": "原始影像",
             "cropped_images": "裁切影像",
-            "cropped_masks": "裁剪遮罩",
+            "cropped_masks": "裁切遮罩",
             "combined_crop_image": "合併裁切影像",
             "combined_crop_masks": "合併裁切遮罩",
             "bboxes": "BBox",
@@ -623,7 +623,7 @@
         "inputs": {
             "original_images": "原始影像",
             "cropped_images": "裁切影像",
-            "cropped_masks": "裁剪遮罩",
+            "cropped_masks": "裁切遮罩",
             "combined_crop_mask": "合併裁切遮罩",
             "bboxes": "BBox",
             "combined_bounding_box": "合併BBox"
@@ -704,7 +704,7 @@
             "bbox_height": "BBox高度",
             "bbox_width": "BBox寬度"
         },
-        "description": "使用 Matplotlib 制作坐标图表序列。"
+        "description": "使用 Matplotlib 製作座標圖表序列。"
     },
     "SplineEditor": {
         "title": "曲線編輯器",
@@ -721,8 +721,8 @@
             "tension": "張力",
             "repeat_output": "重複輸出",
             "float_output_type": "浮點數輸出類型",
-            "min_value": "最小值",
-            "max_value": "最大值",
+            "min_value": "交集 (最小值)",
+            "max_value": "聯集 (最大值)",
             "New spline": "新曲線",
             "New canvas": "新建畫布"
         },
@@ -887,7 +887,7 @@
         "outputs": {
             "MASK": "遮罩"
         },
-        "description": "根据输入的浮点数值生成一批遮罩。批大小由输入浮点值的长度决定。每个遮罩都以指定的宽度和高度生成。"
+        "description": "根據輸入的浮點數值產生一批遮罩。批次大小由輸入浮點值的長度決定。每個遮罩都以指定的寬度和高度產生。"
     },
     "WeightScheduleExtend": {
         "title": "權重調度擴展",
@@ -1277,7 +1277,7 @@
         "outputs": {
             "IMAGE": "影像"
         },
-        "description": "功能与 ComfyUI 原生模型超分节点相同，但支持设置分批，以降低显存占用。"
+        "description": "功能與 ComfyUI 原生模型超解析度節點相同，但支援設定分批，以降低顯示記憶體佔用。"
     },
     "ImageNormalize_Neg1_To_1": {
         "title": "圖像標準化-1到1",
@@ -1295,8 +1295,8 @@
             "image": "影像"
         },
         "widgets": {
-            "min": "最小值",
-            "max": "最大值",
+            "min": "交集 (最小值)",
+            "max": "聯集 (最大值)",
             "clamp": "箝制"
         },
         "outputs": {
@@ -1315,7 +1315,7 @@
             "blue": "藍色",
             "mask": "遮罩"
         },
-        "description": "分离图像为单通道图像，alpha通道分离为遮罩。"
+        "description": "分離影像為單通道影像，alpha通道分離為遮罩。"
     },
     "MergeImageChannels": {
         "title": "合併影像頻道",
@@ -1337,10 +1337,10 @@
             "mask": "遮罩"
         },
         "widgets": {
-            "left": "左",
-            "top": "上",
-            "right": "右",
-            "bottom": "下",
+            "left": "左側",
+            "top": "上方",
+            "right": "右側",
+            "bottom": "下方",
             "feathering": "羽化"
         },
         "outputs": {
@@ -1500,7 +1500,7 @@
             "IMAGE": "影像",
             "MASK": "遮罩"
         },
-        "description": "根据输入图像批次以及参数，创建新图像批次。"
+        "description": "根據輸入影像批次以及參數，建立新的影像批次。"
     },
     "GetLatentRangeFromBatch": {
         "title": "取得Latent範圍",
@@ -1563,7 +1563,7 @@
         "widgets": {
             "empty_frames_per_image": "每影像空幀數",
             "pad_frame_value": "填充幀值",
-            "add_after_last": "在末尾添加"
+            "add_after_last": "在末尾新增"
         },
         "outputs": {
             "images": "影像",
@@ -1835,9 +1835,9 @@
         },
         "widgets": {
             "base_resolution": "基礎解析度",
-            "padding": "填充",
-            "min_crop_resolution": "最小裁剪分辨率",
-            "max_crop_resolution": "最大裁剪分辨率"
+            "padding": "填補",
+            "min_crop_resolution": "最小裁切解析度",
+            "max_crop_resolution": "最大裁切解析度"
         },
         "outputs": {
             "images": "影像",
@@ -1846,7 +1846,7 @@
         }
     },
     "ImageCropByMask": {
-        "title": "按遮罩裁剪",
+        "title": "依遮罩裁切",
         "inputs": {
             "image": "影像",
             "mask": "遮罩"
@@ -1857,7 +1857,7 @@
         "description": "根據所提供的遮罩裁剪輸入影像"
     },
     "ImageUncropByMask": {
-        "title": "按遮罩反裁剪",
+        "title": "依遮罩反裁切",
         "inputs": {
             "destination": "目標影像",
             "source": "來源影像",
@@ -1869,7 +1869,7 @@
         }
     },
     "ImageCropByMaskBatch": {
-        "title": "按遮罩批次裁剪",
+        "title": "依遮罩批次裁切",
         "inputs": {
             "image": "影像",
             "masks": "遮罩"
@@ -1877,7 +1877,7 @@
         "widgets": {
             "width": "寬度",
             "height": "高度",
-            "padding": "填充",
+            "padding": "填補",
             "preserve_size": "保留尺寸",
             "bg_color": "背景顏色"
         },
@@ -1893,12 +1893,12 @@
             "mask": "遮罩"
         },
         "widgets": {
-            "left": "左填充",
-            "right": "右填充",
+            "left": "左側填補",
+            "right": "右側填補",
             "top": "上填充",
             "bottom": "下填充",
             "extra_padding": "額外填充",
-            "pad_mode": "填充模式",
+            "pad_mode": "填補模式",
             "color": "顏色",
             "target_width": "目標寬度",
             "target_height": "目標高度"
@@ -1980,7 +1980,7 @@
             "model": "模型"
         },
         "outputs": {
-            "clipseg_model": "CLIPSeg模型"
+            "clipseg_model": "CLIPSeg 模型"
         },
         "description": "使用 huggingface_hub 下載 CLIPSeg 模型到 Comfy/models/clip_seg"
     },
@@ -2033,7 +2033,7 @@
             "inflow_count": "流入數量",
             "inflow_velocity": "流入速度",
             "inflow_radius": "流入半徑",
-            "inflow_padding": "流入填充",
+            "inflow_padding": "流入填補",
             "inflow_duration": "流入時間"
         },
         "outputs": {
@@ -2127,7 +2127,7 @@
             "shape": "形狀",
             "circle": "圓形",
             "square": "方塊",
-            "triangle": "三角形",
+            "triangle": "三角臉",
             "frames": "幀數",
             "location_x": "位置_X",
             "location_y": "位置_Y",
@@ -2230,7 +2230,7 @@
             "duplication_factor": "重複次數",
             "roll": "使用滾動",
             "incremental": "使用增量",
-            "padding_mode": "填充模式",
+            "padding_mode": "填補模式",
             "empty": "空",
             "border": "邊界",
             "reflection": "反射"
@@ -2274,8 +2274,8 @@
             "mask": "遮罩"
         },
         "widgets": {
-            "min": "最小值",
-            "max": "最大值"
+            "min": "交集 (最小值)",
+            "max": "聯集 (最大值)"
         },
         "outputs": {
             "mask": "遮罩"
@@ -2593,7 +2593,7 @@
             "*": "輸入"
         },
         "widgets": {
-            "Constant": "常量"
+            "Constant": "常數"
         },
         "outputs": {
             "*": "輸出"
@@ -2605,7 +2605,7 @@
             "*": "輸入"
         },
         "widgets": {
-            "Constant": "常量"
+            "Constant": "常數"
         },
         "outputs": {
             "*": "輸出"
@@ -2614,31 +2614,31 @@
     "BOOLConstant": {
         "title": "布林值常數",
         "inputs": {
-            "value": "值"
+            "value": "數值"
         },
         "widgets": {
-            "value": "值"
+            "value": "數值"
         },
         "outputs": {
-            "value": "值"
+            "value": "數值"
         }
     },
     "INTConstant": {
         "title": "整數常數",
         "widgets": {
-            "value": "值"
+            "value": "數值"
         },
         "outputs": {
-            "value": "值"
+            "value": "數值"
         }
     },
     "FloatConstant": {
         "title": "浮點常數",
         "widgets": {
-            "value": "值"
+            "value": "數值"
         },
         "outputs": {
-            "value": "值"
+            "value": "數值"
         }
     },
     "StringConstant": {
@@ -2735,7 +2735,7 @@
             "string2": "字串2"
         },
         "widgets": {
-            "delimiter": "分隔符"
+            "delimiter": "分隔符號"
         },
         "outputs": {
             "STRING": "字串"
@@ -2757,7 +2757,7 @@
         },
         "widgets": {
             "inputcount": "輸入數量",
-            "delimiter": "分隔符",
+            "delimiter": "分隔符號",
             "return_list": "輸出為列表",
             "Update inputs": "更新輸入"
         },
@@ -2985,7 +2985,7 @@
         "widgets": {
             "id": "節點ID",
             "widget_name": "組件名稱",
-            "return_all": "返回全部",
+            "return_all": "傳回全部",
             "node_title": "節點標題",
             "allowed_float_decimals": "允許浮點小數"
         },
@@ -3308,7 +3308,7 @@
         "description": "將浮點數清單轉為 ControlNet 權重（用於 Advanced-ControlNet）"
     },
     "SetShakkerLabsUnionControlNetType": {
-        "title": "设置ShakkerLabs联合ControlNet类型",
+        "title": "設定ShakkerLabs聯合ControlNet類型",
         "inputs": {
             "control_net": "ControlNet",
             "type": "類型"
@@ -3318,7 +3318,7 @@
         }
     },
     "ModelSaveKJ": {
-        "title": "保存模型(KJ)",
+        "title": "儲存模型(KJ)",
         "inputs": {
             "model": "模型"
         },
@@ -3467,7 +3467,7 @@
             "keep_proportions": "固定寬高比",
             "keep_proportion": "固定寬高比",
             "pad_color": "填滿顏色",
-            "crop_position": "裁剪位置",
+            "crop_position": "裁切位置",
             "divisible_by": "被整除數",
             "device": "裝置",
             "per_batch": "批次"
@@ -3550,7 +3550,7 @@
         "description": "減少GPU顯存佔用\n加速矩陣乘累積加運算\n提升能源效率比\n可能出現；數值溢出、精度損失。"
     },
     "LoraExtractKJ": {
-        "title": "Lora提取 (KJ)",
+        "title": "Lora擷取 (KJ)",
         "inputs": {
             "finetuned_model": "微調模型",
             "original_model": "原始模型"
@@ -3720,7 +3720,7 @@
             "masks": "遮罩"
         },
         "widgets": {
-            "padding": "填充",
+            "padding": "填補",
             "width": "寬度",
             "height": "高度"
         },

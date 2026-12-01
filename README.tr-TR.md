@@ -2,14 +2,14 @@
 
 # 🌐 ComfyUI-Global-Translation
 
-**ComfyUI arayüzü için kapsamlı, akıllı ve uyumlu çok dilli çeviri çözümü**
+**ComfyUI için çok dilli arayüz çevirisi**
 
-> Ön yüz ve arka yüzü birleştiren gerçek zamanlı çeviri eklentisi: düğümleri, menüleri, ayar panelini, yöneticiyi ve görünen her metni kapsar; ComfyUI'nin resmi yerel çevirisiyle tam uyumludur.
+> ComfyUI’de seçilen dilde düğümlere, planlara, iş akışı alt grafiklerine, menülere, ayarlara ve üçüncü taraf düğümlerin arayüzlerine çeviri ekler.
 
 [![Stars](https://img.shields.io/github/stars/a63976659/ComfyUI-Global-Translation?style=social&logo=github)](https://github.com/a63976659/ComfyUI-Global-Translation)
-[![Version](https://img.shields.io/badge/version-3.0.1-2f74c0)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-3.5.3-2f74c0)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-3da92f)](LICENSE)
-[![Languages](https://img.shields.io/badge/languages-15-8a2be2)](#kullanım)
+[![Language packs](https://img.shields.io/badge/language%20packs-15-8a2be2)](#kullanım)
 [![Bilibili](https://img.shields.io/badge/bilibili-猪的飞行梦-00A1D6?logo=bilibili&logoColor=white)](https://space.bilibili.com/2114638644)
 
 ### 🌍 语言 · Language
@@ -41,16 +41,16 @@
 
 ## Eklenti Tanıtımı
 
-ComfyUI-Global-Translation, ComfyUI için tasarlanmış bir çeviri eklentisidir. Ön yüz ve arka yüz işbirliği sayesinde düğümleri, menüleri, ayar panelini, yöneticiyi ve görünen her metni kapsayan gerçek zamanlı arayüz çevirisi sunar; ComfyUI'nin resmi yerel çevirisiyle mükemmel biçimde bir arada yaşar. Çeviri dili, ComfyUI'nin resmi dil ayarını otomatik olarak izler (Ayarlar → Genel → `Comfy.Locale`); eklentinin kendi arayüz metinleri 15 dili destekler.
+ComfyUI-Global-Translation, çok dilli bir arayüz çevirisi eklentisidir. ComfyUI’nin dil ayarını (Ayarlar → Genel → `Comfy.Locale`) izleyerek düğümlere, menülere, ayar paneline, yöneticiye ve üçüncü taraf düğümlerin arayüzlerine çeviri ekler. Üçüncü taraf düğümlerin dinamik olarak güncellediği arayüz metinlerini de çevirir. Çevirinin kapsamı her dilin sözlüğüne bağlıdır.
 
 ### Bu eklentiyi neden seçmelisiniz?
 
 | Özellik | Bu eklenti | Diğer çeviri eklentileri |
 |------|--------|-------------|
-| Resmi çeviriyle uyumlu | ✅ Mevcut resmi çevirilerin üzerine yazmaz | ❌ Çakışabilir |
+| Resmi çeviriyle uyumlu | ✅ ComfyUI’de seçilen dilde arayüz çevirileri ekler | ❌ Çakışabilir |
 | Sağ tık menüsü işlevleri | ✅ Çeviriden sonra da çalışmaya devam eder | ❌ Bazı işlevler bozulur |
 | Eski ve yeni arayüz uyumu | ✅ Çift buton mimarisi | ❌ Yalnızca tek sürüm |
-| Gerçek zamanlı değiştirme | ✅ Yeniden başlatma gerekmez | ❌ Yeniden başlatma gerekir |
+| Çeviri anahtarı | ✅ Çeviri açılıp kapatılınca sayfa yenilenir | — |
 | Özel başlık koruması | ✅ Kullanıcı düzenlemelerinin üzerine yazmaz | ❌ Üzerine yazılabilir |
 
 ---
@@ -62,9 +62,9 @@ ComfyUI-Global-Translation, ComfyUI için tasarlanmış bir çeviri eklentisidir
 - **Akıllı algılama** — zaten çevrilmiş metni otomatik olarak tanır, tekrarlayan çeviriyi ve sonsuz özyinelemeyi önler
 - **Yerel uyumluluk** — ComfyUI'nin resmi çevirisiyle karşılıklı müdahale olmadan mükemmel biçimde bir arada yaşar
 - **Bağlam farkındalığı** — öğe türüne göre (düğümler, menüler, widgetlar vb.) en uygun stratejiyi uygular
-- **Akıllı veri birleştirme** — birden fazla çeviri dosyası aynı düğümü içerdiğinde, girdiler birbirinin üzerine yazılmak yerine bütünleyici biçimde birleştirilir
-- **Özel panel çevirisi** — düğümler içinde oluşturulan panellerdeki (butonlar, etiketler, açılır menüler, ipuçları, açılır pencereler vb.) metinler de otomatik olarak çevrilir
-- **Geri çağırma güvenliği** — sağ tık menüsü çevrildikten sonra tüm işlevler (bağlantıyı kes, yeniden adlandır vb.) doğru şekilde çalışmaya devam eder
+- **Çeviri verilerini birleştirme** — Aynı adlı düğümlerin çevirileri alan bazında birleştirilir. Düğümün ait olduğu eklenti belirlenebiliyorsa o eklentinin sözlüğüne öncelik verilir
+- **Özel panel çevirisi** — Düğümlerin özel panellerindeki butonlar, denetim etiketleri, yer tutucular ve açılır pencereler çevrilebilir
+- **Sağ tık menüsü çevirisi** — Menü çevrilmiş etiketleri gösterir. Bağlantıyı kesme ve yeniden adlandırma gibi işlemler özgün menü öğelerini ve değerlerini kullanır
 
 ### 🎨 Güzel kullanıcı arayüzü
 
@@ -79,14 +79,14 @@ ComfyUI-Global-Translation, ComfyUI için tasarlanmış bir çeviri eklentisidir
 - **Gerçek zamanlı değiştirme** — yeniden başlatmadan çeviriyi açma/kapama
 - **Kalıcı durum** — ayarlar otomatik olarak kaydedilir ve yeniden başlatmalarda korunur
 - **Ayar paneli entegrasyonu** — anahtar stilini ve açılır menü seçeneklerinin çevirisini ComfyUI ayarlarından yapılandırma (dil, ComfyUI'nin resmi ayarını izler)
-- **Eklenti bazında anahtar** — yerleşik yönetici, belirli eklentilerin çevirisini devre dışı bırakmanıza olanak tanır
-- **Anında ekle ve uygula** — yeni çeviri dosyaları yeniden başlatmadan geçerli olur
+- **Eklentiye göre çeviri anahtarı** — Düğüm çevirileri, eklentinin çeviri dosyası bazında açılıp kapatılabilir
+- **Sözlüğü yenileme** — Çeviri dosyası ekledikten veya düzenledikten sonra çevirileri yüklemek için sayfayı yenileyin
 
 ### 🛡️ Kararlı ve güvenilir
 
 - **Sağlam hata yönetimi** — tüm kritik işlemler koruma altındadır
-- **Zarif geri dönüş** — çeviri başarısız olursa otomatik olarak orijinal metne döner
-- **DOM koruması** — çeviri, Vue/PrimeVue bileşenlerinin olay bağlarını bozmaz
+- **Sözlük hatalarına tolerans** — Geçersiz yapıya sahip veya okunamayan sözlükler atlanır ve dosya adları günlüğe yazılır
+- **Kullanıcı içeriğini koruma** — Düzenlenebilir metinler, istemler ve iş akışı kenar çubuğunda kullanıcıların adlandırdığı dosya ve klasörler korunur
 - **Çoklu sürüm uyumluluğu** — ComfyUI'nin hem eski hem yeni arayüzlerini destekler
 
 ---
@@ -151,30 +151,29 @@ Kurulumdan sonra ComfyUI'yi yeniden başlatın.
 
 ### Çeviri anahtarı
 
-Kurulumdan sonra arayüzde bir çeviri etkinleştirme butonu belirir; çeviri durumunu değiştirmek için tıklayın:
+Çeviriyi açıp kapatmak için araç çubuğundaki çeviri anahtarına tıklayın. Klavyeyle `Tab` tuşuyla düğmeye odaklanın, ardından `Enter` veya boşluk tuşuna basın. Ayar kaydedildiğinde sayfa otomatik olarak yenilenir.
 
-- **Çeviri açık** — buton "çeviri açık" olarak gösterilir ve arayüz metni güncel dile çevrilir (ComfyUI'nin resmi dil ayarını izler)
-- **Çeviri kapalı** — buton "çeviri kapalı" olarak gösterilir ve orijinal İngilizce arayüzü geri yüklenir
+- **Çeviri açık** — Düğme «Çeviri Açık» durumunu gösterir ve arayüz metni ComfyUI’de seçilen dile çevrilir.
+- **Çeviri kapalı** — Düğme «Çeviri Kapalı» durumunu gösterir ve ComfyUI ile üçüncü taraf düğümler özgün metinlerine döner.
 
 ### Çeviri dili
 
 Çeviri dili artık eklenti içinde ayarlanmıyor; **ComfyUI'nin resmi dil ayarını otomatik olarak izler** (Ayarlar → Genel → Dil / `Comfy.Locale`):
 
-- Resmi olarak desteklenen tüm dillerle eşleşir: Basitleştirilmiş Çince, Geleneksel Çince, İngilizce, Japonca, Korece, Rusça, Fransızca, Almanca, İspanyolca, İtalyanca, Portekizce (Brezilya), Türkçe, Arapça, Farsça, İbranice; kapsanmayan diller İngilizce'ye geri döner
+- Eklenti, ComfyUI’nin resmî olarak desteklediği 14 dilin tamamıyla eşleşir: Basitleştirilmiş Çince, Geleneksel Çince, İngilizce, Japonca, Korece, Rusça, Fransızca, İspanyolca, İtalyanca, Portekizce (Brezilya), Türkçe, Arapça, Farsça, İbranice; kapsanmayan diller İngilizce'ye geri döner
+- Eklenti bir Almanca sözlük (`de-DE`) içerir. ComfyUI’nin resmî dil ayarlarında henüz Almanca seçeneği yok.
 - ComfyUI ayarlarında resmi dil değiştirildikten sonra sayfa otomatik olarak yenilenir; çeviri ve eklenti metinleri birlikte uygulanır, elle yeniden başlatma gerekmez
 
 ### Ayar paneli
 
-ComfyUI Ayarlar → «🌐 Çeviri Ayarları» bölümünde iki seçenek bulunur. Arayüz metinleri güncel dile yerelleştirilir (15 dil) ve tüm dillerde tutarlı bir bölüm sırası korunur:
+ComfyUI Ayarlar → «🌐 Çeviri Ayarları» bölümünde iki seçenek bulunur. Arayüz metinleri güncel dile yerelleştirilir ve tüm dillerde tutarlı bir bölüm sırası korunur:
 
 | Seçenek | Açıklama | Seçimler |
 |-------|------|------|
 | 🎨 Anahtar stili | Görünümü seçin; yenilemeden anında yeniden çizilir | pill (segmentli hap) / gradient (gökkuşağı) / plain (sade yerel) |
 | 📋 Açılır menü seçenekleri | COMBO açılır menülerindeki seçenek metinlerinin de çevrilip çevrilmeyeceği | Açık / Kapalı (değişiklikte otomatik yeniler) |
 
-Seçeneklerin altında ayrıca bir **Eklenti Çeviri Yöneticisi** paneli bulunur: çeviri dosyası olan tüm eklentileri listeler — birinin çevirisini devre dışı bırakmak için işaretini kaldırın; kaydettikten sonra sayfa yenilenir.
-
-> 💡 **Segmentli hap (önerilen)**: yuvarlak hatlı bir hap biçimi ve güncel durumun üzerinde vurgulanmış mavi bir kaydırıcı. Mavi kaydırıcıya **tıklayın** ki diğer tarafa kaysın; seçim anında yapılandırma dosyasına kaydedilir ve ComfyUI yeniden başlatıldıktan sonra da korunur.
+Ayarların altındaki **Eklenti çeviri yönetimi**, kullanılabilir düğüm çeviri dosyalarını listeler. Bir dosyanın düğüm çevirilerini kapatmak için işaretini kaldırın. Liste yüklendiğinde ve seçilebilir öğeler olduğunda «Kaydet ve yenile» düğmesine tıklayabilirsiniz. Diğer dillerde devre dışı bırakılan çeviriler korunur. Kaydetme başarısız olursa panel bir uyarı gösterir ve yeniden denemenize olanak tanır.
 
 ### Buton stili referansı
 
@@ -184,7 +183,7 @@ Seçeneklerin altında ayrıca bir **Eklenti Çeviri Yöneticisi** paneli bulunu
 | **Gökkuşağı gradyanı** | Akıcı gökkuşağı animasyonu, kalın beyaz | Akıcı gri animasyon, kalın koyu metin | Dikkat çekici bir şey istiyorsanız |
 | **Sade yerel** | ComfyUI tema rengi arka planı | Koyu arka plan, gri metin | Arayüze karışmak istiyorsanız |
 
-> **Segmentli hap etkileşimi**: yalnızca vurgulanmış mavi kaydırıcı değiştirmeyi tetikler — tıklandığında önce bir kayma animasyonu (~300 ms) oynatır, ardından kaydeder ve sayfayı yeniler; gri metin bölümü yalnızca bir durum etiketidir ve tıklamaya tepki vermemesi bilinçli bir davranıştır.
+> Durumu değiştirmek için hap biçimli düğmenin herhangi bir yerine tıklayabilirsiniz. Ayar kaydedildiğinde kaydırıcı yeni konuma geçer ve sayfa yenilenir. Kaydetme başarısız olursa önceki durum korunur. Yeniden denemek için tekrar tıklayın.
 
 ---
 
@@ -196,6 +195,7 @@ Seçeneklerin altında ayrıca bir **Eklenti Çeviri Yöneticisi** paneli bulunu
 |------|---------|------|
 | **Düğüm adları** | Tüm iş akışı düğümlerinin başlıkları ve görünen adları | ✅ |
 | **Düğüm özellikleri** | Giriş/çıkış portları, widget etiketleri, açıklamalar | ✅ |
+| **Planlar ve alt grafikler** | Sözlükte eşleşmesi bulunan resmî plan ve şablon alt grafiği başlıkları ile resmî ve kullanıcı yapımı alt grafiklerin dışa açılan portları, denetim etiketleri ve metin alanı yer tutucuları | ✅ |
 | **Menüler** | Ana menü, sağ tık menüsü, bağlam menüsü | ✅ |
 | **Ayar paneli** | ComfyUI ayarlar penceresi | ✅ |
 | **Yönetici** | ComfyUI Manager arayüzü | ✅ |
@@ -216,11 +216,12 @@ tr-TR/
 └── Menus/          # Menü ve arayüz çevirileri
     ├── Comfy设置菜单及管理器菜单.json
     ├── Comfy条件选项.json
+    ├── ComfyUI-子图.json
     ├── Comfy模版汉化-zdfxm.json
     └── ...
 ```
 
-> Diğer dil klasörleri (`zh-CN/`, `zh-TW/`, `en-US/`, `ja-JP/`, `ko-KR/`, `ru-RU/`, `fr-FR/`, `de-DE/`, `es-ES/`, `it-IT/`, `pt-BR/`, `ar-SA/`, `fa-IR/`, `he-IL/`) aynı yapıyı paylaşır ve güncel dile göre yüklenir; `en-US/`, Çin dışı eklentilerin düğümlerini İngilizce'ye geri döndürmek için kullanılır.
+> Diğer dil klasörleri (`zh-CN/`, `zh-TW/`, `en-US/`, `ja-JP/`, `ko-KR/`, `ru-RU/`, `fr-FR/`, `es-ES/`, `it-IT/`, `pt-BR/`, `ar-SA/`, `fa-IR/`, `he-IL/`) aynı yapıyı paylaşır ve güncel dile göre yüklenir; `en-US/`, Çin dışı eklentilerin düğümlerini İngilizce'ye geri döndürmek için kullanılır. Yalnızca `Menus/` veya `Categories/` içeren dil klasörleri de tanınır.
 
 ### Özel çeviri ekleme
 
@@ -262,7 +263,15 @@ tr-TR/
 }
 ```
 
-> Çeviri dosyaları eklendikten sonra yeniden başlatmaya gerek yoktur — çeviriyi değiştirmek bunları anında uygular.
+> Sözlük ekledikten, düzenledikten veya sildikten sonra güncel çevirileri yüklemek için tarayıcı sayfasını yenileyin. Eklentiyi güncelledikten sonra önce ComfyUI’yi yeniden başlatın, ardından sayfayı yenileyin.
+
+### Planların ve alt grafiklerin çevirisi
+
+Kenar çubuğunda **Düğümler → Comfy Şablonları** bölümünden bir planı tuvale sürükleyin veya alt grafik içeren resmî bir şablonu ya da kendi iş akışınızı açın. Hem klasik tuval hem yeni düğüm arayüzü, iç içe alt grafiklerden dışa açılanlar da dahil olmak üzere portları, denetim etiketlerini ve metin alanı yer tutucularını geçerli dile çevirir.
+
+- Resmî planların ve tanınabilen resmî şablon alt grafiklerinin başlıkları için geçerli dilin `Menus/` klasörüne bakılır. Kendi oluşturduğunuz alt grafikler, verdiğiniz başlıkları korur. Basitleştirilmiş Çince başlıklar ve ortak terimler [ComfyUI-子图.json](zh-CN/Menus/ComfyUI-子图.json) dosyasındadır.
+- Dışa açılan bileşenlerde önce doğrudan karşılık gelen iç düğüm çevirisi kullanılır. Bu çeviri bulunamazsa görünen adın tamamı geçerli dilin `Menus/` klasöründe aranır. Eşleştirme büyük-küçük harf, boşluk, alt çizgi ve kısa çizgi farklarını tanır. Bir sözlük girdisi birden çok alt grafikte kullanılabilir.
+- Giriş ve çıkış için farklı çeviriler gerekiyorsa ortak girdiye `input.` veya `output.` önekini ekleyin. Örneğin `output.depth_colored`, ilgili çıkışı «Renkli derinlik haritası» olarak göstermek için kullanılabilir. İş akışına özgün başlıklar, port adları ve parametre değerleri kaydedilir.
 
 ---
 
@@ -291,12 +300,14 @@ tr-TR/
 
 | Teknik | Açıklama |
 |------|------|
-| **Geri Çağırma Sarmalama** | Sağ tık menüsü metnini çevirirken altta yatan geri çağırmanın `content` eşleşmesini korur |
+| **Yerel sağ tık menüsü** | Etiketler ComfyUI menüyü oluşturduktan sonra çevrilir. Menü öğeleri, geri çağırmalar ve açılır liste değerleri özgün verileri kullanır |
 | **Çift buton mimarisi** | Hem eski `.comfy-menu` hem yeni `.comfyui-menu` arayüzlerini destekler |
-| **MutationObserver** | DOM değişikliklerini gerçek zamanlı izler ve yeni beliren öğeleri otomatik çevirir |
+| **MutationObserver** | Arayüz değişikliklerini izler ve aynı gruptaki menü değişikliklerini tek taramada işler |
 | **translatedValueSet** | Bir metnin çevrilip çevrilmediğini O(1) hızında denetlemek için Set kullanır, tekrarlayan işlemi önler |
 | **Yaprak düğüm koruması** | `innerText` atamasını yalnızca çocuğu olmayan düğümlere yapar, Vue olay bağlarını korur |
-| **Gzip aktarımı** | Çeviri verisi ağ maliyetini azaltmak için Gzip sıkıştırılmış olarak aktarılır |
+| **Çeviri önbelleği** | Çeviriler arka planda derlenip sıkıştırılır. Sözlükler ve devre dışı bırakılan öğeler aynıysa sonuç yeniden kullanılır |
+| **Alt grafik eşleştirme önbelleği** | Aynı alt grafiğin eşleşmeleri yeniden kullanılır. Grafik adı veya dışa açılan port tanımlayıcıları değiştiğinde yeniden eşleştirme yapılır |
+| **Gzip aktarımı** | Tarayıcı Gzip kabul ediyorsa aktarım maliyetini azaltmak için veriler sıkıştırılmış gönderilir |
 
 > Tam teknik ayrıntılar için bkz. [TECHNICAL_DOCUMENTATION.md](TECHNICAL_DOCUMENTATION.md)
 
@@ -310,6 +321,12 @@ tr-TR/
 - **Bilinen çakışan eklenti** — `ComfyUI Browser` uyumluluk sorunları yaşatabilir
 - **Tarayıcı desteği** — Chrome, Edge ve 360 Browser önerilir; diğerleri tam olarak test edilmemiştir
 
+### Çeviriler güncel görünmüyorsa
+
+- **Sayfayı yeniledikten sonra eski çeviri görünüyor.** Bazı eşitleme araçları sözlükleri değiştirirken dosya boyutunu, son değiştirme zamanını ve dizin kayıtlarını korur. Eklenti eski önbelleği kullanmaya devam edebilir. Sözlükleri yeniden okutmak için ComfyUI’yi yeniden başlatın.
+- **Açılır pencere güncellendikten sonra metin İngilizce kalıyor.** Bazı pencereler açıldıktan sonra durum metnini doğrudan değiştirir. Yeni metin geçici olarak İngilizce kalabilir.
+- **Alt grafik bağlantısı değiştiği halde port eski çeviriyi gösteriyor.** Bir port alt grafikte başka bir düğüme bağlanınca bağlantı hemen etkinleşir. Dışa açılan portun çevirisini yeniden eşleştirmek için iş akışını kaydedip yeniden açın.
+
 ### Gereksinimler
 
 | Bileşen | Gereksinim |
@@ -321,6 +338,31 @@ tr-TR/
 ---
 
 ## Değişiklik Günlüğü
+
+### 2026-11-18
+
+- Resmî iş akışı şablonlarındaki ve kullanıcıların oluşturduğu alt grafiklerdeki dışa açılan bileşenler çevriliyor. İç içe alt grafikler ve yeni dışa açılan denetimler de kapsama dahil. «Metinden Görüntüye (MiniMax H3 Image)» ve ilgili istem geliştirme terimleri eklendi.
+- Şablon listesi eksik veya bozuk olduğunda normal düğümler, menüler ve düğüm kitaplığındaki planlar çevrilmeye devam ediyor. Aynı anda eklenen birden fazla denetimin tetiklediği tuval yenilemeleri birleştiriliyor.
+- Klasik tuvalde sağ tık menüsünün çalışmaması, dinamik menülerde eksik çeviriler ve kaydırıcı değerlerinin iki kez gösterilmesi düzeltildi. İstemler, kullanıcıların verdiği adlar ve açılır liste seçeneklerinin gerçek değerleri korunuyor.
+- Eklenti çeviri yöneticisinin devre dışı bırakılan öğeleri silebilmesi düzeltildi. Çeviri anahtarı klavyeyle kullanılabiliyor ve ayarlar kaydedilemediğinde yeniden denenebiliyor.
+- Hatalı bir sözlüğün tüm çeviri paketini devre dışı bırakması düzeltildi. Aynı adlı girdilerin eşleştirme sırası birleştirildi. Dil paketi algılama ve denetim aracındaki eksik öğe kontrolleri tamamlandı.
+- Çeviriler arka planda derleniyor ve önbellekten yeniden kullanılıyor. Aynı gruptaki menü taramaları birleştiriliyor ve tekrarlanan alt grafik aramaları azaltılıyor.
+- Windows’ta sözlük dosyası değiştirilerek kaydedildiğinde eski çevirilerin kullanılmasına, sözlük dizini geçici olarak okunamadığında tüm paketin hata vermesine ve yeni eklenen menü denetimlerinin ipuçlarının çevrilmemesine yol açan sorunlar düzeltildi.
+
+### 2026-11-17
+
+- Resmî alt grafik şablonları için iç düğüm çevirilerinden ve ortak menü sözlüğünden yararlanan çeviri desteği eklendi. Başlıklar, portlar, widget etiketleri ve yer tutucular çevrilebiliyor. Düğüm kitaplığından şablon eklerken, şablonu yeniden adlandırıp kaydettikten sonra açarken ve yeni arayüzde başlıklarla metin alanları görüntülenirken karşılaşılan çeviri eksiklikleri giderildi.
+
+### 2026-11-16
+
+- Düğüm, kategori, menü ve ayar çevirileri ComfyUI’nin resmî Basitleştirilmiş Çince çevirisiyle uyumlu hâle getirildi. Bazı yerleşik düğümlerin eksik bağlantı noktası etiketleri eklendi.
+- Basitleştirilmiş Çincede `Latent` ve `采样` etiketleri standartlaştırıldı. Diğer 13 dilde de yerleşik düğümlerin örnekleme etiketleri, bağlantı noktası numaraları korunarak standartlaştırıldı.
+- Arayüz metinleri güncellendiğinde çevirilerin eksik kalmasına yol açan sorun giderildi. VNCCS UniCanvas araç ayarları ve SAM iletileri için Basitleştirilmiş Çince çeviri eklendi. Düğüme özgü çevirilere öncelik veriliyor ve açılır liste seçeneklerinin gerçek değerleri korunuyor. ([#13](https://github.com/a63976659/ComfyUI-Global-Translation/issues/13))
+- Düğüm etiketleri metin dışı değerler içerdiğinde iş akışının yüklenmesini kesintiye uğratabilen hata giderildi. Dinamik girişler yeniden adlandırıldığında ilişkili denetimler de çevriliyor. ([#14](https://github.com/a63976659/ComfyUI-Global-Translation/issues/14), [#15](https://github.com/a63976659/ComfyUI-Global-Translation/issues/15))
+
+### 2026-11-11
+
+- Yerel düğümlerin ve iş ortağı düğümlerinin eksik Basitleştirilmiş Çince çevirileri tamamlandı. Generate Text V2, Qwen Image 2.1 ve MiniMax H3’te dinamik bağlantı noktalarının, denetimlerin ve istemlerin görüntülenmesi düzeltildi.
 
 ### 2026-09-24
 
@@ -364,7 +406,7 @@ tr-TR/
 
 **Almanca (de-DE) çevirisi eklendi**
 
-- Düğümleri, kategorileri, menüleri ve ayar panelini kapsayan Almanca çeviri paketi tamamlandı; Almanca arayüzü etkinleştirmek için ComfyUI'nin resmi dilini `de-DE` olarak ayarlayın
+- Düğümler, kategoriler, menüler ve ayar paneli için Almanca çeviri paketi eklendi.
 
 ### 2026-09-19
 
